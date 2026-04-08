@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Coffee Tbilisi</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #0d0d0d;
+            --gold: #f5a623;
+            --text: #ffffff;
+            --font-main: 'Outfit', sans-serif;
+            --font-ka: 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            will-change: transform;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text);
+            font-family: var(--font-ka);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        main {
+            position: relative;
+            z-index: 10;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ---------------- HERO ---------------- */
+        .hero {
+            position: relative;
+            justify-content: center;
+        }
+
+        h1.hero-title {
+            font-family: var(--font-main);
+            font-size: clamp(4rem, 15vw, 15rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.05em;
+            line-height: 1;
+            margin-bottom: 4rem;
+            perspective: 1000px;
+            display: flex;
+            gap: 1vw;
+        }
+
+        .char {
+            display: inline-block;
+            transform-style: preserve-3d;
+            transform-origin: center bottom;
+        }
+
+        .magnetic-btn {
+            padding: 1.5rem 3.5rem;
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: color 0.3s ease, border-color 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 20px rgba(245, 166, 35, 0.2);
+        }
+
+        .magnetic-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s cubic-bezier(0.86, 0, 0.07, 1);
+            z-index: -1;
+        }
+
+        .magnetic-btn:hover {
+            color: var(--bg-color);
+            box-shadow: 0 0 40px rgba(245, 166, 35, 0.6);
+        }
+
+        .magnetic-btn:hover::before {
+            transform: scaleX(1);
+        }
+
+        /* ---------------- INFO SECTION ---------------- */
+        .info {
+            background: linear-gradient(180deg, transparent, rgba(13, 13, 13, 0.8) 20%);
+        }
+
+        .cards-container {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .info-card {
+            width: 100%;
+            max-width: 300px;
+            min-height: 250px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            border: 1px solid rgba(245, 166, 35, 0.1);
+            background: rgba(20, 20, 20, 0.8);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: border-color 0.3s ease, transform 0.3s ease;
+        }
+
+        a.info-card {
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .info-card:hover {
+            border-color: var(--gold);
+        }
+
+        a.info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-card svg {
+            width: 60px;
+            height: 60px;
+            fill: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .info-card h3 {
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .action-text {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--gold);
+            opacity: 0.7;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+        }
+
+        a.info-card:hover .action-text {
+            opacity: 1;
+            transform: translateX(5px);
+        }
+
+        /* ---------------- REVIEWS SECTION ---------------- */
+        .reviews {
+            position: relative;
+        }
+
+        .reviews-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .reviews-header h2 {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-family: var(--font-main);
+        }
+
+        .rating-badge {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--bg-color);
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 900;
+            font-size: 1.2rem;
+            font-family: var(--font-main);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .review-card {
+            background: rgba(15, 15, 15, 0.6);
+            border: 1px solid rgba(245, 166, 35, 0.15);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(15px);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .review-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            box-shadow: inset 0 0 40px rgba(245, 166, 35, 0);
+            transition: box-shadow 0.4s ease;
+            pointer-events: none;
+            border-radius: 20px;
+        }
+
+        .review-card:hover {
+            transform: translateY(-10px) !important;
+            border-color: var(--gold);
+        }
+
+        .review-card:hover::after {
+            box-shadow: inset 0 0 40px rgba(245, 166, 35, 0.2);
+        }
+
+        .review-card svg {
+            width: 40px;
+            height: 40px;
+            fill: var(--gold);
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        .review-card p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .review-author {
+            color: var(--gold);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        /* ---------------- BASIC 3D COFFEE ---------------- */
+        .basic-3d-coffee {
+            min-height: 400px;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: transparent;
+            margin-bottom: 2rem;
+        }
+
+        #coffee-canvas-container {
+            width: 100%;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ---------------- LOCATION & FOOTER ---------------- */
+        .location {
+            min-height: 60vh;
+        }
+
+        .location h2 {
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            font-family: var(--font-main);
+        }
+
+        footer {
+            padding: 3rem;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            background: rgba(0,0,0,0.5);
+        }
+
+        footer p {
+            color: rgba(255,255,255,0.5);
+            margin: 0.5rem 0;
+        }
+
+        footer .num {
+            color: var(--gold);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* ---------------- LANG SWITCHER ---------------- */
+        .lang-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+            background: rgba(20, 20, 20, 0.9);
+            padding: 8px;
+            border-radius: 30px;
+            border: 1px solid rgba(245, 166, 35, 0.3);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .lang-switcher button {
+            background: transparent;
+            border: none;
+            color: var(--text);
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-family: var(--font-main);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .lang-switcher button:hover {
+            color: var(--gold);
+        }
+
+        .lang-switcher button.active {
+            background: var(--gold);
+            color: var(--bg-color);
+        }
+
+        /* ---------------- RESPONSIVE ---------------- */
+        @media (max-width: 768px) {
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            h1.hero-title {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+                text-align: center;
+                margin-bottom: 3rem;
+            }
+
+            .reviews-header h2, .location h2 {
+                font-size: 2.5rem;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .magnetic-btn {
+                padding: 1.2rem 2.5rem;
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: rgba(245, 166, 35, 0.3); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+    </style>
+</head>
+<body>
+
+    <div class="lang-switcher">
+        <button onclick="setLang('ka', this)" class="active">GE</button>
+        <button onclick="setLang('en', this)">EN</button>
+        <button onclick="setLang('ru', this)">RU</button>
+    </div>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero" id="hero">
+            <h1 class="hero-title" id="title">
+                <span>My</span> <span>Coffee</span>
+            </h1>
+            <button class="magnetic-btn" id="find-us-btn" data-i18n="hero-btn">გვიპოვე</button>
+        </section>
+
+        <!-- INFO SECTION -->
+        <section class="info" id="info">
+            <div class="cards-container">
+                <!-- Address -->
+                <a href="https://maps.google.com/?q=56+Vertskhli+St,+Tbilisi" target="_blank" rel="noopener noreferrer" class="info-card">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    <h3 data-i18n="address-title">მისამართი</h3>
+                    <p data-i18n="address-desc">ვერცხლის ქუჩა 56,<br>თბილისი</p>
+                    <span class="action-text" data-i18n="address-action">რუკაზე ნახვა ➔</span>
+                </a>
+                <!-- Hours -->
+                <div class="info-card">
+                    <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                    <h3 data-i18n="hours-title">საათები</h3>
+                    <p data-i18n="hours-desc">ყოველდღე<br>10:30 – 19:00</p>
+                </div>
+                <!-- Phone -->
+                <a href="tel:+995551021122" class="info-card">
+                    <svg viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+                    <h3 data-i18n="phone-title">ტელეფონი</h3>
+                    <p>551 021 122</p>
+                    <span class="action-text" data-i18n="phone-action">დაგვირეკეთ ახლავე ➔</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- REVIEWS SECTION -->
+        <section class="reviews" id="reviews">
+            <div class="reviews-header">
+                <h2 data-i18n="reviews-title">შეფასებები</h2>
+                <div class="rating-badge">4.7 / 5</div>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <svg viewBox="0 0 24 24"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
+                    <p data-i18n="review-1">"ყველაზე გემრიელი ყავა, რაც კი დამილევია. მფლობელი ძალიან კეთილი და მზრუნველია."</p>
+                    <div class="review-author">— Sila Aslan</div>
+                </div>
+                <div class="review-card">
+                    <svg viewBox="0 0 24 24"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
+                    <p data-i18n="review-2">"ყველაზე კომფორტული გარემო, მშვენიერი ინტერიერი და გემრიელი ყავა."</p>
+                    <div class="review-author">— Mariam Tushishvili</div>
+                </div>
+                <div class="review-card">
+                    <svg viewBox="0 0 24 24"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
+                    <p data-i18n="review-3">"საოცარი გამოცდილება. ყავა გემრიელი იყო, ატმოსფერო მყუდრო, ბარისტა პროფესიონალი."</p>
+                    <div class="review-author">— Mehmet Doğan</div>
+                </div>
+                <div class="review-card">
+                    <svg viewBox="0 0 24 24"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
+                    <p data-i18n="review-4">"შესანიშნავი ესპრესო. პატარა ბუტიკური კაფე — ხარისხი უმაღლესია."</p>
+                    <div class="review-author">— Jon Spengler</div>
+                </div>
+                <div class="review-card">
+                    <svg viewBox="0 0 24 24"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
+                    <p data-i18n="review-5">"უგემრიელესი ყავა და მყუდრო გარემო. აუცილებლად ესტუმრეთ!"</p>
+                    <div class="review-author">— keti macharashvili</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOCATION SECTION -->
+        <section class="location" id="location">
+            <h2 data-i18n="location-title">გვნახე რუკაზე</h2>
+            <button class="magnetic-btn" id="maps-btn">Google Maps</button>
+        </section>
+
+        <!-- BASIC 3D COFFEE SECTION -->
+        <section class="basic-3d-coffee" id="basic-coffee">
+            <div id="coffee-canvas-container"></div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>© My Coffee Tbilisi</p>
+            <p class="num">551 021 122</p>
+        </footer>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- MAIN LOGIC -->
+    <script>
+        document.getElementById('find-us-btn').addEventListener('click', () => {
+            document.getElementById('location').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        const translations = {
+            ka: {
+                "hero-btn": "გვიპოვე",
+                "address-title": "მისამართი",
+                "address-desc": "ვერცხლის ქუჩა 56,<br>თბილისი",
+                "address-action": "რუკაზე ნახვა ➔",
+                "hours-title": "საათები",
+                "hours-desc": "ყოველდღე<br>10:30 – 19:00",
+                "phone-title": "ტელეფონი",
+                "phone-action": "დაგვირეკეთ ახლავე ➔",
+                "reviews-title": "შეფასებები",
+                "review-1": '"ყველაზე გემრიელი ყავა, რაც კი დამილევია. მფლობელი ძალიან კეთილი და მზრუნველია."',
+                "review-2": '"ყველაზე კომფორტული გარემო, მშვენიერი ინტერიერი და გემრიელი ყავა."',
+                "review-3": '"საოცარი გამოცდილება. ყავა გემრიელი იყო, ატმოსფერო მყუდრო, ბარისტა პროფესიონალი."',
+                "review-4": '"შესანიშნავი ესპრესო. პატარა ბუტიკური კაფე — ხარისხი უმაღლესია."',
+                "review-5": '"უგემრიელესი ყავა და მყუდრო გარემო. აუცილებლად ესტუმრეთ!"',
+                "location-title": "გვნახე რუკაზე"
+            },
+            en: {
+                "hero-btn": "Find us",
+                "address-title": "Address",
+                "address-desc": "56 Vertskhli St,<br>Tbilisi",
+                "address-action": "View on map ➔",
+                "hours-title": "Hours",
+                "hours-desc": "Every day<br>10:30 – 19:00",
+                "phone-title": "Phone",
+                "phone-action": "Call us now ➔",
+                "reviews-title": "Reviews",
+                "review-1": '"Most delicious coffee I\'ve ever had. The owner is very kind and caring."',
+                "review-2": '"Most comfortable environment, wonderful interior and delicious coffee."',
+                "review-3": '"Amazing experience. Coffee was delicious, atmosphere cozy, barista professional."',
+                "review-4": '"Excellent espresso. Small boutique cafe - quality is top notch."',
+                "review-5": '"Delicious coffee and cozy environment. Definitely visit!"',
+                "location-title": "Find us on map"
+            },
+            ru: {
+                "hero-btn": "Найти нас",
+                "address-title": "Адрес",
+                "address-desc": "ул. Верцхли 56,<br>Тбилиси",
+                "address-action": "Смотреть на карте ➔",
+                "hours-title": "Часы работы",
+                "hours-desc": "Ежедневно<br>10:30 – 19:00",
+                "phone-title": "Телефон",
+                "phone-action": "Позвонить сейчас ➔",
+                "reviews-title": "Отзывы",
+                "review-1": '"Самый вкусный кофе, который я когда-либо пил. Владелец очень добрый и заботливый."',
+                "review-2": '"Самая комфортная обстановка, прекрасный интерьер и вкусный кофе."',
+                "review-3": '"Потрясающий опыт. Кофе был вкусным, атмосфера уютной, бариста - профессионал."',
+                "review-4": '"Отличный эспрессо. Небольшое бутик-кафе — качество на высшем уровне."',
+                "review-5": '"Вкуснейший кофе и уютная обстановка. Обязательно посетите!"',
+                "location-title": "Найти нас на карте"
+            }
+        };
+
+        function setLang(lang, btnElement) {
+            document.querySelectorAll('.lang-switcher button').forEach(btn => btn.classList.remove('active'));
+            if(btnElement) btnElement.classList.add('active');
+
+            const rules = translations[lang];
+            if (!rules) return;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if(rules[key]) {
+                    el.innerHTML = rules[key];
+                }
+            });
+        }
+
+        // --- 3D ENHANCED COFFEE CUP ---
+        const coffeeContainer = document.getElementById('coffee-canvas-container');
+        if (coffeeContainer) {
+            const scene = new THREE.Scene();
+            const w = window.innerWidth;
+            const h = 400;
+            const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
+            camera.position.set(0, 3.5, 9);
+            camera.lookAt(0, 0, 0);
+
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(w, h);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            coffeeContainer.appendChild(renderer.domElement);
+
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
+            scene.add(ambientLight);
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 0.6);
+            directionalLight.position.set(5, 10, 5);
+            scene.add(directionalLight);
+
+            // -- Texture Helpers ---
+            function createSwirlLatteTexture() {
+                const canvas = document.createElement('canvas');
+                canvas.width = 512; canvas.height = 512;
+                const ctx = canvas.getContext('2d');
+                
+                // Rich Coffee Base
+                const grad = ctx.createRadialGradient(256, 256, 10, 256, 256, 300);
+                grad.addColorStop(0, '#5d3a1a');
+                grad.addColorStop(1, '#3b2818');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, 512, 512);
+                
+                // Swirl pattern (Creamy Caramel/White)
+                ctx.save();
+                ctx.translate(256, 256);
+                
+                // Draw multiple swirling arcs
+                for (let i = 0; i < 40; i++) {
+                    ctx.rotate(0.15);
+                    const angle = i * 0.4;
+                    const r = 10 + i * 6;
+                    
+                    ctx.beginPath();
+                    ctx.strokeStyle = i % 2 === 0 ? 'rgba(210, 150, 60, 0.7)' : 'rgba(255, 240, 220, 0.6)';
+                    ctx.lineWidth = 15 - (i * 0.2);
+                    ctx.arc(0, 0, r, angle, angle + Math.PI / 2);
+                    ctx.stroke();
+                }
+                
+                ctx.restore();
+                return new THREE.CanvasTexture(canvas);
+            }
+
+            function createCupTexture() {
+                const canvas = document.createElement('canvas');
+                canvas.width = 1024; canvas.height = 512;
+                const ctx = canvas.getContext('2d');
+                
+                // White background
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, 1024, 512);
+                
+                // Center Branding (will wrap around)
+                ctx.fillStyle = '#000000';
+                ctx.font = 'bold 80px Outfit, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                // Draw twice to ensure it's visible as it rotates
+                ctx.fillText('My Coffee', 256, 256);
+                ctx.fillText('My Coffee', 768, 256);
+                
+                return new THREE.CanvasTexture(canvas);
+            }
+
+            const coffeeCupGroup = new THREE.Group();
+
+            // Materials
+            const cupMat = new THREE.MeshStandardMaterial({ 
+                map: createCupTexture(), 
+                roughness: 0.3, 
+                metalness: 0.1 
+            });
+            
+            const plainWhiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 });
+            
+            const latteMat = new THREE.MeshStandardMaterial({ 
+                map: createSwirlLatteTexture(),
+                roughness: 0.2
+            });
+
+            // Cup body (Cylinder)
+            const cupGeo = new THREE.CylinderGeometry(1.6, 1.2, 3, 64, 1, true); // Open top
+            const cup = new THREE.Mesh(cupGeo, cupMat);
+            coffeeCupGroup.add(cup);
+
+            // Cup Bottom (Close the hole)
+            const bottomGeo = new THREE.CircleGeometry(1.2, 64);
+            const bottom = new THREE.Mesh(bottomGeo, plainWhiteMat);
+            bottom.rotation.x = Math.PI / 2;
+            bottom.position.y = -1.5;
+            coffeeCupGroup.add(bottom);
+
+            // Cup Inner (Darker white to give depth)
+            const innerGeo = new THREE.CylinderGeometry(1.55, 1.15, 2.9, 64, 1, true);
+            const innerMat = new THREE.MeshStandardMaterial({ color: 0xeeeeee, side: THREE.BackSide });
+            const innerCup = new THREE.Mesh(innerGeo, innerMat);
+            coffeeCupGroup.add(innerCup);
+
+            // Cup handle
+            const handleGeo = new THREE.TorusGeometry(0.8, 0.25, 16, 32);
+            const handle = new THREE.Mesh(handleGeo, plainWhiteMat);
+            handle.position.set(1.4, 0, 0);
+            coffeeCupGroup.add(handle);
+
+            // Coffee liquid surface
+            const liquidGeo = new THREE.CircleGeometry(1.5, 64);
+            const liquid = new THREE.Mesh(liquidGeo, latteMat);
+            liquid.rotation.x = -Math.PI / 2;
+            liquid.position.set(0, 1.4, 0); // Position inside the cup
+            coffeeCupGroup.add(liquid);
+
+            coffeeCupGroup.rotation.x = 0.2; // Adjusted tilt - more upright
+            scene.add(coffeeCupGroup);
+
+            function animateCup() {
+                requestAnimationFrame(animateCup);
+                coffeeCupGroup.rotation.y += 0.007;
+                renderer.render(scene, camera);
+            }
+            animateCup();
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / 400;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, 400);
+            });
+        }
+    </script>
+</body>
+</html>
