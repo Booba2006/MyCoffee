@@ -195,6 +195,90 @@
             transform: translateX(5px);
         }
 
+        /* ---------------- MENU SECTION ---------------- */
+        .menu-section {
+            background: radial-gradient(circle at center, rgba(30,20,10,0.4), transparent);
+        }
+
+        .menu-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .menu-header h2 {
+            font-size: 3rem;
+            color: var(--gold);
+            font-family: var(--font-main);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .menu-category {
+            background: rgba(15, 15, 15, 0.6);
+            border: 1px solid rgba(245, 166, 35, 0.15);
+            border-radius: 20px;
+            padding: 2.5rem;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .menu-category:hover {
+            transform: translateY(-5px);
+            border-color: rgba(245, 166, 35, 0.4);
+        }
+
+        .menu-category h3 {
+            color: var(--gold);
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            font-family: var(--font-main);
+            border-bottom: 1px solid rgba(245, 166, 35, 0.2);
+            padding-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .menu-item-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .menu-item-spacer {
+            flex-grow: 1;
+            border-bottom: 1px dotted rgba(255, 255, 255, 0.2);
+            margin: 0 10px;
+            position: relative;
+            top: -4px;
+        }
+
+        .menu-item-price {
+            color: var(--gold);
+            font-weight: 900;
+            font-family: var(--font-main);
+            font-size: 1.2rem;
+            white-space: nowrap;
+        }
+
+
+
         /* ---------------- REVIEWS SECTION ---------------- */
         .reviews {
             position: relative;
@@ -452,6 +536,52 @@
             </div>
         </section>
 
+        <!-- MENU SECTION -->
+        <section class="menu-section" id="menu">
+            <div class="menu-header">
+                <h2 data-i18n="menu-title">მენიუ</h2>
+            </div>
+            
+            <div class="menu-grid">
+                <!-- HOT COFFEE -->
+                <div class="menu-category">
+                    <h3 data-i18n="menu-hot">ცხელი ყავა</h3>
+                    <div class="menu-items">
+                        <div class="menu-item"><span class="menu-item-name" data-i18n="m-espresso">Espresso</span><div class="menu-item-spacer"></div><span class="menu-item-price">6 / 9 ₾</span></div>
+                        <div class="menu-item"><span class="menu-item-name" data-i18n="m-americano">Americano</span><div class="menu-item-spacer"></div><span class="menu-item-price">6 / 9 ₾</span></div>
+                        <div class="menu-item"><span class="menu-item-name" data-i18n="m-cappuccino">Cappuccino</span><div class="menu-item-spacer"></div><span class="menu-item-price">8 / 11 ₾</span></div>
+                        <div class="menu-item"><span class="menu-item-name" data-i18n="m-latte">Latte</span><div class="menu-item-spacer"></div><span class="menu-item-price">9 / 12 ₾</span></div>
+                        <div class="menu-item"><span class="menu-item-name" data-i18n="m-caramel-latte">Caramel Latte</span><div class="menu-item-spacer"></div><span class="menu-item-price">14 ₾</span></div>
+                        <div class="menu-item"><span class="menu-item-name" data-i18n="m-flat-white">Flat White</span><div class="menu-item-spacer"></div><span class="menu-item-price">10 ₾</span></div>
+                        <div class="menu-item"><span class="menu-item-name" data-i18n="m-raff">Raff</span><div class="menu-item-spacer"></div><span class="menu-item-price">10 / 14 ₾</span></div>
+                        <div class="menu-item"><span class="menu-item-name" data-i18n="m-hot-chocolate">Hot Chocolate</span><div class="menu-item-spacer"></div><span class="menu-item-price">10 ₾</span></div>
+                    </div>
+                </div>
+
+                <!-- COLD DRINKS -->
+                <div class="menu-category">
+                    <h3 data-i18n="menu-cold">ცივი სასმელები</h3>
+                    <div class="menu-items">
+                        <div class="menu-item"><span class="menu-item-name" data-i18n="m-americano">Americano</span><div class="menu-item-spacer"></div><span class="menu-item-price">11 ₾</span></div>
+                        <div class="menu-item"><span class="menu-item-name" data-i18n="m-latte">Latte</span><div class="menu-item-spacer"></div><span class="menu-item-price">12 ₾</span></div>
+                        <div class="menu-item"><span class="menu-item-name" data-i18n="m-bumble">Bumble Coffee</span><div class="menu-item-spacer"></div><span class="menu-item-price">14 ₾</span></div>
+                        <div class="menu-item"><span class="menu-item-name" data-i18n="m-tonic">Espresso Tonic</span><div class="menu-item-spacer"></div><span class="menu-item-price">14 ₾</span></div>
+                        <div class="menu-item"><span class="menu-item-name" data-i18n="m-macchiato">Caramel Macchiato</span><div class="menu-item-spacer"></div><span class="menu-item-price">14 ₾</span></div>
+                        <div class="menu-item"><span class="menu-item-name" data-i18n="m-mocha">Mocha</span><div class="menu-item-spacer"></div><span class="menu-item-price">14 ₾</span></div>
+                    </div>
+                </div>
+
+                <!-- ADD-ONS -->
+                <div class="menu-category">
+                    <h3 data-i18n="menu-addons">დანამატები</h3>
+                    <div class="menu-items">
+                        <div class="menu-item"><span class="menu-item-name" data-i18n="m-alt-milk">Alternative Milk</span><div class="menu-item-spacer"></div><span class="menu-item-price">+ 3 ₾</span></div>
+                        <div class="menu-item"><span class="menu-item-name" data-i18n="m-extra-shot">Extra Shot</span><div class="menu-item-spacer"></div><span class="menu-item-price">+ 3 ₾</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- REVIEWS SECTION -->
         <section class="reviews" id="reviews">
             <div class="reviews-header">
@@ -521,6 +651,24 @@
                 "hours-desc": "ყოველდღე<br>10:30 – 19:00",
                 "phone-title": "ტელეფონი",
                 "phone-action": "დაგვირეკეთ ახლავე ➔",
+                "menu-title": "მენიუ",
+                "menu-hot": "ცხელი ყავა",
+                "menu-cold": "ცივი სასმელები",
+                "menu-addons": "დანამატები",
+                "m-espresso": "ესპრესო",
+                "m-americano": "ამერიკანო",
+                "m-cappuccino": "კაპუჩინო",
+                "m-latte": "ლატე",
+                "m-caramel-latte": "კარამელის ლატე",
+                "m-flat-white": "ფლეთ უაითი",
+                "m-raff": "რაფი",
+                "m-hot-chocolate": "ცხელი შოკოლადი",
+                "m-bumble": "ბამბლ ყავა",
+                "m-tonic": "ესპრესო ტონიკი",
+                "m-macchiato": "კარამელის მაკიატო",
+                "m-mocha": "მოკა",
+                "m-alt-milk": "ალტერნატიული რძე",
+                "m-extra-shot": "დამატებითი შოთი",
                 "reviews-title": "შეფასებები",
                 "review-1": '"ყველაზე გემრიელი ყავა, რაც კი დამილევია. მფლობელი ძალიან კეთილი და მზრუნველია."',
                 "review-2": '"ყველაზე კომფორტული გარემო, მშვენიერი ინტერიერი და გემრიელი ყავა."',
@@ -538,6 +686,24 @@
                 "hours-desc": "Every day<br>10:30 – 19:00",
                 "phone-title": "Phone",
                 "phone-action": "Call us now ➔",
+                "menu-title": "Menu",
+                "menu-hot": "Hot Coffee",
+                "menu-cold": "Cold Drinks",
+                "menu-addons": "Add-ons",
+                "m-espresso": "Espresso",
+                "m-americano": "Americano",
+                "m-cappuccino": "Cappuccino",
+                "m-latte": "Latte",
+                "m-caramel-latte": "Caramel Latte",
+                "m-flat-white": "Flat White",
+                "m-raff": "Raff",
+                "m-hot-chocolate": "Hot Chocolate",
+                "m-bumble": "Bumble Coffee",
+                "m-tonic": "Espresso Tonic",
+                "m-macchiato": "Caramel Macchiato",
+                "m-mocha": "Mocha",
+                "m-alt-milk": "Alternative Milk",
+                "m-extra-shot": "Extra Shot",
                 "reviews-title": "Reviews",
                 "review-1": '"Most delicious coffee I\'ve ever had. The owner is very kind and caring."',
                 "review-2": '"Most comfortable environment, wonderful interior and delicious coffee."',
@@ -555,6 +721,24 @@
                 "hours-desc": "Ежедневно<br>10:30 – 19:00",
                 "phone-title": "Телефон",
                 "phone-action": "Позвонить сейчас ➔",
+                "menu-title": "Меню",
+                "menu-hot": "Горячий Кофе",
+                "menu-cold": "Холодные Напитки",
+                "menu-addons": "Добавки",
+                "m-espresso": "Эспрессо",
+                "m-americano": "Американо",
+                "m-cappuccino": "Капучино",
+                "m-latte": "Латте",
+                "m-caramel-latte": "Карамельный Латте",
+                "m-flat-white": "Флэт Уайт",
+                "m-raff": "Раф",
+                "m-hot-chocolate": "Горячий Шоколад",
+                "m-bumble": "Бамбл Кофе",
+                "m-tonic": "Эспрессо Тоник",
+                "m-macchiato": "Карамельный Макиато",
+                "m-mocha": "Мокко",
+                "m-alt-milk": "Альтернативное Молоко",
+                "m-extra-shot": "Доп. Эспрессо",
                 "reviews-title": "Отзывы",
                 "review-1": '"Самый вкусный кофе, который я когда-либо пил. Владелец очень добрый и заботливый."',
                 "review-2": '"Самая комфортная обстановка, прекрасный интерьер и вкусный кофе."',
